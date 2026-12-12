@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do zero ao Short de mapa que viraliza — com o Claude</title>
+<meta name="description" content="Faça Shorts de mapa 'E se…' com o Claude, mesmo sem nunca ter usado IA. E-book + projeto pronto, testado do zero ao vídeo final.">
+<meta property="og:title" content="Do zero ao Short de mapa que viraliza — com o Claude">
+<meta property="og:description" content="E-book + projeto pronto para fazer Shorts de mapa conversando em português com o Claude.">
+<meta property="og:image" content="img/capa.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@500;800&display=swap" rel="stylesheet">
+<style>
+  :root { --navy:#0B2A4A; --deep:#071726; --y:#FFD23E; --g:#2FA84F; --k:#101A26; --r:#E2483D; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { font-family:Inter, system-ui, sans-serif; background:var(--deep); color:#fff; line-height:1.55; }
+  .wrap { max-width:1040px; margin:0 auto; padding:0 20px; }
+  header { background:radial-gradient(circle at 72% 28%, #174B7A, var(--navy) 58%, var(--deep)); padding:40px 0 64px; overflow:hidden; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.5px; margin-bottom:32px; }
+  .brand b { background:var(--y); color:var(--k); border-radius:50%; width:40px; height:40px; display:grid; place-items:center; font-family:Anton; font-size:26px; border:3px solid var(--k); }
+  .hero > *, .steps > *, .items > *, .fit > *, .stats > * { min-width:0; }
+  .hero { display:grid; grid-template-columns:1.15fr .85fr; gap:36px; align-items:center; }
+  .tag { display:inline-block; background:var(--y); color:var(--k); font-weight:800; font-size:13px; padding:6px 12px; border-radius:8px; border:3px solid var(--k); margin-bottom:16px; }
+  h1 { font-family:Anton, sans-serif; font-weight:400; font-size:clamp(40px,6.2vw,70px); line-height:1.02; text-transform:uppercase; -webkit-text-stroke:2px var(--k); paint-order:stroke fill; text-shadow:0 6px 0 rgba(0,0,0,.35); }
+  h1 em { color:var(--y); font-style:normal; }
+  .lead { margin:18px 0 26px; font-size:18px; color:#D7E6F5; max-width:560px; }
+  .cta { display:inline-block; background:var(--y); color:var(--k); font-weight:800; font-size:18px; text-decoration:none; padding:16px 28px; border-radius:14px; border:4px solid var(--k); box-shadow:0 6px 0 var(--k); transition:transform .1s; }
+  .cta:hover { transform:translateY(2px); box-shadow:0 4px 0 var(--k); }
+  .price { margin-top:12px; color:#AFC6DC; font-size:14px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:18px; }
+  .chips span { font-size:12px; font-weight:800; border:2px solid #2C5A86; border-radius:999px; padding:4px 10px; color:#CFE2F5; }
+  .phones { display:flex; gap:14px; justify-content:center; }
+  .phones img { width:46%; border-radius:20px; border:4px solid #fff; box-shadow:0 16px 34px rgba(0,0,0,.5); }
+  .phones img:nth-child(1) { transform:rotate(-3deg); }
+  .phones img:nth-child(2) { transform:translateY(30px) rotate(3deg); }
+  section { padding:60px 0; }
+  .alt { background:var(--navy); }
+  h2 { font-family:Anton, sans-serif; font-weight:400; font-size:clamp(30px,4.5vw,40px); text-transform:uppercase; margin-bottom:22px; line-height:1.1; }
+  h2 span { color:var(--y); }
+  .sub { color:#C9D8E7; margin:-10px 0 24px; max-width:720px; }
+  .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .card { background:var(--navy); border-radius:16px; padding:22px; border:3px solid #24476B; }
+  .alt .card { background:var(--deep); }
+  .card i { font-style:normal; font-family:Anton; font-size:30px; color:var(--k); background:var(--y); border-radius:50%; width:50px; height:50px; display:grid; place-items:center; border:3px solid var(--k); margin-bottom:12px; }
+  .card h3 { font-size:18px; margin-bottom:6px; }
+  .card p { color:#C9D8E7; font-size:15px; }
+  .gallery { display:flex; gap:12px; overflow-x:auto; padding-bottom:8px; scroll-snap-type:x mandatory; }
+  .gallery figure { flex:0 0 auto; scroll-snap-align:start; }
+  .gallery img { height:360px; border-radius:16px; border:3px solid #fff; display:block; }
+  .gallery figcaption { font-size:13px; color:#AFC6DC; margin-top:6px; max-width:200px; }
+  .note { font-size:13px; color:#8FA8C0; margin-top:14px; }
+  .items { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+  .item { background:var(--navy); border-left:6px solid var(--g); border-radius:12px; padding:16px 18px; }
+  .item b { display:block; margin-bottom:4px; font-size:17px; }
+  .item p { color:#C9D8E7; font-size:15px; }
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .stat { background:var(--deep); border:3px solid #24476B; border-radius:16px; padding:20px; color:#D7E6F5; }
+  .stat b { font-family:Anton; font-size:44px; color:var(--y); display:block; font-weight:400; line-height:1.1; }
+  .toc { columns:2; column-gap:30px; color:#D7E6F5; }
+  .toc li { margin:0 0 8px 20px; break-inside:avoid; }
+  .fit { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .fit > div { border-radius:16px; padding:22px; background:var(--deep); }
+  .fit ul { list-style:none; }
+  .fit li { margin:8px 0; padding-left:28px; position:relative; color:#D7E6F5; }
+  .yes li::before { content:"✔"; position:absolute; left:0; color:var(--g); font-weight:800; }
+  .no li::before { content:"✘"; position:absolute; left:0; color:var(--r); font-weight:800; }
+  .req li { margin:8px 0 8px 20px; color:#D7E6F5; }
+  .offer { text-align:center; background:radial-gradient(circle at 50% 0, #174B7A, var(--navy)); }
+  .offer img { width:220px; border-radius:18px; border:4px solid #fff; margin-bottom:20px; box-shadow:0 14px 30px rgba(0,0,0,.45); }
+  .offer .big { font-family:Anton; font-size:76px; color:var(--y); line-height:1; display:block; margin:4px 0 6px; }
+  .offer ul { list-style:none; color:#D7E6F5; margin:14px auto 24px; max-width:420px; text-align:left; }
+  .offer ul li { margin:6px 0; padding-left:26px; position:relative; }
+  .offer ul li::before { content:"✔"; position:absolute; left:0; color:var(--g); font-weight:800; }
+  .guarantee { display:flex; gap:18px; align-items:center; max-width:640px; margin:0 auto; background:var(--deep); border-radius:16px; padding:20px; border:3px solid #24476B; text-align:left; }
+  .guarantee b { font-family:Anton; font-size:54px; color:var(--y); line-height:1; }
+  details { background:var(--navy); border-radius:12px; padding:14px 18px; margin:10px 0; }
+  summary { font-weight:800; cursor:pointer; }
+  details p { color:#C9D8E7; margin-top:8px; }
+  footer { color:#7F97AE; font-size:13px; text-align:center; padding:30px 20px 90px; }
+  .sticky { position:fixed; left:0; right:0; bottom:0; background:rgba(7,23,38,.96); border-top:2px solid #24476B; padding:10px 16px; display:none; align-items:center; justify-content:space-between; gap:10px; z-index:9; }
+  .sticky span { font-weight:800; font-size:15px; }
+  .sticky .cta { padding:10px 16px; font-size:15px; box-shadow:0 4px 0 var(--k); }
+  @media (max-width:760px) {
+    .hero,.steps,.items,.fit,.stats { grid-template-columns:1fr; }
+    .phones { margin-top:10px; }
+    .toc { columns:1; }
+    .gallery img { height:300px; }
+    .sticky { display:flex; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand"><b>?</b> CURIOSO, NÉ?</div>
+    <div class="hero">
+      <div>
+        <span class="tag">E-BOOK + PROJETO PRONTO PARA O CLAUDE</span>
+        <h1>Faça Shorts de mapa que <em>viralizam</em> conversando com a IA</h1>
+        <p class="lead">"E se o Brasil trocasse de lugar com o Japão?" Você pede em português, o Claude faz a conta no globo, anima o mapa com imagem de satélite e entrega o vídeo pronto, com legenda. Mesmo que você nunca tenha usado o Claude nem programado.</p>
+        <a class="cta" href="#oferta">QUERO FAZER MEU PRIMEIRO MAPA</a>
+        <p class="price"><s>R$ 47</s> <b style="color:#FFD23E">R$ 37 no lançamento</b> (até 19/12) · até 12× · garantia de 7 dias</p>
+        <div class="chips"><span>SEM SABER ANIMAR</span><span>SEM PROGRAMAR</span><span>WINDOWS 10/11</span></div>
+      </div>
+      <div class="phones">
+        <img src="img/d-00570.jpg" alt="Quadro de um Short: o Brasil em dobro">
+        <img src="img/it-gancho.jpg" alt="Quadro de um Short: Brasil trocando de lugar com a Itália">
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Feito por um canal <span>de verdade</span></h2>
+    <p class="sub">O método é o mesmo que usamos no canal Curioso, Né?. No e-book estão os números reais, do que deu certo e do que deu errado.</p>
+    <div class="stats">
+      <div class="stat"><b>+1 milhão</b>de visualizações em um único Short ("E se o Brasil trocasse de lugar com o Japão?")</div>
+      <div class="stat"><b>36 páginas</b>do primeiro passo ao vídeo publicado, com pedidos prontos para copiar</div>
+      <div class="stat"><b>1º vídeo</b>no primeiro dia, com o exemplo guiado: você só grava a voz no celular</div>
+    </div>
+    <p class="note">Resultado de visualizações não é garantido: depende do tema, da voz e da constância.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Como <span>funciona</span></h2>
+    <div class="steps">
+      <div class="card"><i>1</i><h3>Instale seguindo o e-book</h3><p>Passo a passo para criar a conta, baixar o app do Claude e abrir o projeto. O próprio Claude termina a instalação.</p></div>
+      <div class="card"><i>2</i><h3>Peça em português</h3><p>O Claude sugere temas, faz a conta de onde cada cidade cai e escreve o roteiro. Ele só avança quando você disser "aprovado".</p></div>
+      <div class="card"><i>3</i><h3>Grave a voz e receba</h3><p>Grave no celular, coloque na pasta e receba o vídeo vertical para Shorts, TikTok e Reels, com legenda palavra por palavra.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Seu primeiro vídeo, <span>no primeiro dia</span></h2>
+    <p class="sub">Estes são quadros do vídeo de exemplo que o projeto gera sem nenhuma mudança: "E se o Brasil trocasse de lugar com a Grécia?". O e-book ensina a evoluir o visual pedido por pedido.</p>
+    <div class="gallery">
+      <figure><img src="img/ini-15.jpg" alt="Gancho do vídeo de exemplo"><figcaption>A pergunta do gancho</figcaption></figure>
+      <figure><img src="img/ini-270.jpg" alt="São Paulo caindo na Líbia"><figcaption>O pino cai quando a voz fala</figcaption></figure>
+      <figure><img src="img/ini-470.jpg" alt="Brasília no Mediterrâneo"><figcaption>A surpresa no mapa</figcaption></figure>
+    </div>
+    <h2 style="margin-top:44px">Onde dá para <span>chegar</span></h2>
+    <p class="sub">Vídeos do nosso canal. Cada elemento destes foi um pedido ao Claude, e o e-book mostra como pedir.</p>
+    <div class="gallery">
+      <figure><img src="img/d-00084.jpg" alt="E se o Brasil dobrasse?"><figcaption>Manchete e pergunta</figcaption></figure>
+      <figure><img src="img/it-a.jpg" alt="Cidade com piada"><figcaption>O porquê explicado no mapa</figcaption></figure>
+      <figure><img src="img/d-01446.jpg" alt="Fato no mapa"><figcaption>O fato "uau" no mapa</figcaption></figure>
+      <figure><img src="img/d-01524.jpg" alt="Personagem"><figcaption>Personagens para as piadas</figcaption></figure>
+      <figure><img src="img/it-final.jpg" alt="Final"><figcaption>O mistério fechado no fim</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>O que você <span>recebe</span></h2>
+    <div class="items">
+      <div class="item"><b>📘 E-book de 36 páginas</b><p>Do primeiro passo ao vídeo publicado, escrito para quem nunca usou o Claude.</p></div>
+      <div class="item"><b>🗺️ Projeto pronto (.zip)</b><p>A pasta que transforma roteiro e voz em Short de mapa. O Claude lê as instruções sozinho e conduz cada etapa.</p></div>
+      <div class="item"><b>🌎 Conta de mapa de verdade</b><p>O país é girado no globo, centro com centro, em projeção de área igual. Nada de "chutar" onde a cidade cai.</p></div>
+      <div class="item"><b>🛰️ Satélite da NASA + legenda automática</b><p>Imagem de satélite incluída e legenda palavra por palavra gerada a partir da sua voz.</p></div>
+      <div class="item"><b>💬 Pedidos prontos para copiar</b><p>Em cada etapa: tema, roteiro, voz, ajustes no visual, revisão e publicação.</p></div>
+      <div class="item"><b>💡 30 ideias de temas</b><p>Para você não travar no "e agora, qual vídeo eu faço?".</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>O que tem <span>no e-book</span></h2>
+    <ol class="toc">
+      <li>Instalando o Claude</li>
+      <li>Preparando o projeto</li>
+      <li>Seu primeiro vídeo (exemplo guiado)</li>
+      <li>Por que mapa "E se…" funciona</li>
+      <li>Como escolher o tema</li>
+      <li>Roteiro que prende até o fim</li>
+      <li>A conta no globo</li>
+      <li>A voz</li>
+      <li>Pedindo ajustes no vídeo</li>
+      <li>Revisão e publicação</li>
+      <li>Como ler o YouTube Studio</li>
+      <li>Quando algo dá errado</li>
+      <li>30 ideias de temas</li>
+      <li>Anexo: todos os pedidos, na ordem</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap fit">
+    <div class="yes"><h2>É pra <span>você</span> se</h2><ul><li>Quer um canal de curiosidades ou geografia e não sabe animar mapa.</li><li>Nunca usou o Claude e quer um passo a passo de verdade.</li><li>Já tem canal e quer produzir mais rápido.</li></ul></div>
+    <div class="no"><h2>Não é se</h2><ul><li>Procura um botão que posta sozinho.</li><li>Não quer gravar a voz nem aprovar o roteiro.</li><li>Usa só Mac ou Linux (ainda não testamos).</li></ul></div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap req">
+    <h2>Requisitos</h2>
+    <ul>
+      <li>Computador com Windows 10 ou 11 e 8 GB de memória.</li>
+      <li>Assinatura do Claude no plano Pro ou superior, paga à parte, direto com a Anthropic.</li>
+      <li>Celular para gravar a voz.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="offer" id="oferta">
+  <div class="wrap">
+    <img src="img/capa.png" alt="Capa do e-book">
+    <h2>Seu primeiro Short de mapa pode sair <span>hoje</span></h2>
+    <p class="price" style="font-size:18px"><s>R$ 47</s></p>
+    <span class="big">R$ 37</span>
+    <p class="price">preço de lançamento, <b style="color:#FFD23E">só até 19/12</b> · ou em até 12× · acesso imediato</p>
+    <ul>
+      <li>E-book de 36 páginas</li>
+      <li>Projeto pronto (.zip)</li>
+      <li>Vídeo de exemplo guiado</li>
+      <li>Pedidos prontos + 30 ideias de temas</li>
+    </ul>
+    <a class="cta" href="https://pay.hotmart.com/O108933644H?off=ibxt1o14">QUERO O E-BOOK AGORA</a>
+    <p class="price" style="margin-bottom:36px">Pagamento seguro pela Hotmart</p>
+    <div class="guarantee"><b>7</b><div><strong>Dias de garantia</strong><br><span style="color:#C9D8E7">Não gostou? Peça o reembolso pela Hotmart em até 7 dias e receba 100% de volta.</span></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Perguntas <span>frequentes</span></h2>
+    <details><summary>Nunca usei o Claude. Consigo?</summary><p>Sim. O e-book começa pela criação da conta e pela instalação do app, e o projeto vem com instruções que fazem o Claude te guiar em português, um passo de cada vez.</p></details>
+    <details><summary>Preciso saber programar?</summary><p>Não. Você conversa em português; o Claude roda os comandos e mexe nos arquivos.</p></details>
+    <details><summary>Preciso pagar mais alguma coisa?</summary><p>Sim: a assinatura do Claude (plano Pro ou superior), contratada à parte, direto com a Anthropic. A voz pode ser gravada no celular, de graça.</p></details>
+    <details><summary>Funciona no Mac?</summary><p>Ainda não foi testado. Por enquanto, só Windows 10 ou 11.</p></details>
+    <details><summary>Posso monetizar os vídeos?</summary><p>Sim. As imagens de satélite (NASA) e os contornos dos mapas (Natural Earth) são de domínio público.</p></details>
+    <details><summary>Quanto tempo leva?</summary><p>A instalação leva de 30 a 45 minutos, uma vez só. O vídeo de exemplo leva uns 20 minutos. Um vídeo seu, de 1 a 2 horas no começo.</p></details>
+    <details><summary>Como recebo o material?</summary><p>Logo após a compra, a Hotmart libera o acesso à área de membros, onde você baixa o e-book (PDF) e o projeto (.zip).</p></details>
+  </div>
+</section>
+
+<footer>Curioso, Né? · Compra processada pela Hotmart · Resultados de visualizações não são garantidos.<br>Claude é um produto da Anthropic. Este material não tem vínculo com a Anthropic, o YouTube ou a Hotmart.</footer>
+
+<div class="sticky"><span>R$ 37 só até 19/12</span><a class="cta" href="#oferta">QUERO O E-BOOK</a></div>
+
+</body>
+</html>
